@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-od-deck-protocol="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>یک نسخه از حقیقت — XONE | ارائه ذی‌نفعان و سرمایه‌گذاران</title>
+  <meta name="description" content="ارائه XONE برای ذی‌نفعان و سرمایه‌گذاران: منبع واحد حقیقت، کنترل کامل اسناد و تغییرات، نامه‌های رسمی و مکاتبات طراحی، داشبورد اختصاصی هر نقش و فاز تحقیق و توسعه برای نها‌یی‌سازی شاخص‌ها.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5A4F'/%3E%3Cpath d='M20 48V26l12-8 12 8v22M27 48V34h10v14M20 34h24' fill='none' stroke='%23FCFAF5' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+  <style>
+
+    /* ===========================================================
+       Deck framework — DO NOT EDIT the rules in this <style> block.
+       Edit only inside the second <style> block below (per-deck
+       styles) and inside <section class="slide"> bodies.
+
+       Contract this framework provides:
+         - 1920×1080 fixed canvas, scaled to fit the viewport
+         - Only .slide.active is visible at a time
+         - Programmatic prev/next + counter elements kept outside the scaled
+           stage but hidden by default so the host can render the UI chrome
+         - OD Deck Protocol v1 absolute navigation + slide-state events
+         - Keyboard (← → space PgUp PgDn Home End R), half-slide click, and stored
+           position survive iframe focus quirks
+         - "Save as PDF" produces a multi-page vertical PDF, one slide
+           per page, by toggling every slide visible under @media print
+       =========================================================== */
+    :root {
+      /* SLOT: theme tokens — Baran Warm (lead direction of the XONE redesign) */
+      --bg: #F1EDE4;
+      --fg: #1C1813;
+      --muted: #756B5D;
+      --accent: #0F5A4F;
+      --surface: #FCFAF5;
+      --shell: #07120F;
+      /* Baran Warm extensions */
+      --green: #356B4A;
+      --green-deep: #07332D;
+      --green-tint: #DCE8E0;
+      --orange: #8A6533;
+      --orange-tint: #F1E5D1;
+      --blue: #2F6F66;
+      --dark: #07332D;
+      --dark-2: #0A4239;
+      --dark-line: rgba(169, 220, 200, 0.18);
+      --line: #E2DACB;
+      --font-fa: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+      --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--shell);
+      color: var(--fg);
+      font: 18px/1.5 -apple-system, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .deck-shell {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .deck-stage {
+      width: 1920px;
+      height: 1080px;
+      background: var(--bg);
+      position: relative;
+      transform-origin: top left;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Visibility toggle hardened with :not(.active) + !important so cascade
+       order can't break it. The previous `.slide { display:none }` rule
+       lost the cascade whenever a per-slide variant class (e.g.
+       `.s-cold { display:grid }`) was declared after it on the same
+       element — every slide silently became visible at once. The
+       `!important` is a belt-and-suspenders against agent code that adds
+       `!important` on variant classes too. */
+    .slide:not(.active) { display: none !important; }
+    /* The active default uses :where() so it has zero specificity. Per-slide
+       variant classes like `.s-cold { display:grid }` or
+       `.s-magazine { display:block }` can override the default flex layout
+       just by declaring `display` — no need for the variant to be more
+       specific. The hide rule above still wins for inactive slides. */
+    :where(.slide.active) { display: flex; flex-direction: column; }
+
+    /* Programmatic chrome — counter + prev/next live outside the scaled
+       stage so the host bridge can read/update them, but they stay hidden
+       in preview, presentation, fullscreen, and new-tab modes. */
+    .deck-counter {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.18em;
+      z-index: 1000;
+    }
+    .deck-counter button {
+      width: 36px; height: 36px;
+      background: transparent;
+      color: #fff;
+      border: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+    .deck-counter button:hover { background: rgba(255, 255, 255, 0.12); }
+    .deck-counter button[disabled] { opacity: 0.3; cursor: default; }
+    .deck-counter .deck-count {
+      padding: 0 14px;
+      letter-spacing: 0.22em;
+    }
+    .deck-counter .deck-count .total { color: rgba(255, 255, 255, 0.5); }
+    .deck-hint {
+      position: fixed;
+      bottom: 26px;
+      right: 28px;
+      color: rgba(255, 255, 255, 0.4);
+      font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 999;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Print / PDF stitching — every slide stacks top-to-bottom, one per
+       page. The viewer's "Share → PDF" relies on this; do not remove. */
+    @media print {
+      @page { size: 1920px 1080px; margin: 0; }
+      html, body {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      .deck-shell {
+        position: static !important;
+        display: block !important;
+        inset: auto !important;
+      }
+      .deck-stage {
+        width: 1920px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        position: static !important;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        inset: auto !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .deck-counter, .deck-hint { display: none !important; }
+    }
+  
+  </style>
+  <style>
+/* ==========================================================================
+   XONE Stakeholder Deck — Baran Warm (forest teal · ivory · paper · bronze)
+   Built on the OD Deck Protocol v1 framework (first <style> block).
+   Slide canvas: 1920×1080 · RTL · Markazi Text (display) + Vazirmatn (body)
+   ========================================================================== */
+
+:root{
+  --brand:#0F5A4F; --brand-strong:#0A4239; --brand-deep:#07332D;
+  --brand-soft:#DCE8E0; --brand-soft-2:#EAF2EC; --brand-soft-text:#28584F;
+  --mint:#A9DCC8; --mint-2:#D8EFE5;
+  --bronze:#8A6533; --bronze-ink:#634A26; --bronze-soft:#F1E5D1;
+  --danger:#A63D33; --danger-soft:#F2DDD5; --ok:#2F6445; --ok-soft:#E3EEE5;
+  --paper:#FCFAF5; --ivory:#F1EDE4; --ink:#1C1813; --text-2:#443E35; --muted:#756B5D;
+  --font-fa:'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  --font-disp:'Markazi Text', 'Vazirmatn', Tahoma, serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.material-symbols-outlined{
+  font-family:'Material Symbols Outlined' !important;
+  font-weight:normal; font-style:normal; line-height:1;
+  text-transform:none; letter-spacing:normal; white-space:nowrap;
+  direction:ltr; display:inline-block; flex-shrink:0;
+  -webkit-font-feature-settings:'liga'; font-feature-settings:'liga';
+  user-select:none;
+}
+
+/* ---------- slide base ---------- */
+.slide{
+  background:var(--ivory); color:var(--ink); font-family:var(--font-fa);
+  --t1:#1C1813; --t2:#443E35; --t3:#756B5D;
+  --bd:rgba(28,24,19,.115); --bd-soft:rgba(28,24,19,.065);
+  --srf:#FCFAF5; --srf-2:#F5F0E6; --srf-3:#EFE9DD;
+  --brand-t:#0F5A4F; --hl:#0F5A4F;
+  --take-bg:#E4EEE6; --take-bd:rgba(15,90,79,.16); --take-fg:#183F37; --take-b:var(--brand);
+  --glass:rgba(255,255,255,.07);
+}
+/* framework centering math assumes a LTR shell; slides stay RTL */
+.deck-shell{ direction:ltr; }
+.slide{ direction:rtl; }
+.slide.s-dark{
+  background:
+    radial-gradient(1000px 620px at 88% 2%, rgba(169,220,200,.16), transparent 62%),
+    radial-gradient(900px 600px at 4% 98%, rgba(138,101,51,.28), transparent 60%),
+    linear-gradient(152deg,#0C3D34 0%,#083229 42%,#051B17 100%);
+  color:#F4EFE4;
+  --t1:#F8F4EA; --t2:#D5E2DC; --t3:#A3BBB2;
+  --bd:rgba(247,243,233,.16); --bd-soft:rgba(247,243,233,.085);
+  --srf:rgba(255,255,255,.055); --srf-2:rgba(255,255,255,.035); --srf-3:rgba(255,255,255,.09);
+  --brand-t:#A9DCC8; --hl:#A9DCC8;
+  --take-bg:rgba(255,255,255,.07); --take-bd:rgba(255,255,255,.15); --take-fg:#EAF4EF; --take-b:#B7E4D2;
+  --glass:rgba(255,255,255,.08);
+}
+
+/* decorative layers */
+.dots-bg{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(28,24,19,.10) 1.25px, transparent 1.35px);
+  background-size:40px 40px; background-position:0 0;
+  -webkit-mask-image:linear-gradient(245deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.35) 38%, transparent 66%);
+  mask-image:linear-gradient(245deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.35) 38%, transparent 66%);
+}
+.dots-bg.dots-dark{
+  background-image:radial-gradient(rgba(247,243,233,.13) 1.25px, transparent 1.35px);
+  -webkit-mask-image:linear-gradient(235deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.25) 45%, transparent 75%);
+  mask-image:linear-gradient(235deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.25) 45%, transparent 75%);
+}
+.ghost{
+  position:absolute; z-index:0; pointer-events:none; color:var(--brand);
+  opacity:.055; font-size:460px !important; line-height:1 !important;
+  inset-inline-start:-40px; bottom:-90px;
+}
+
+/* ---------- slide content frame ---------- */
+.s{
+  position:relative; z-index:2; height:100%; width:100%;
+  display:flex; flex-direction:column;
+  padding:54px 104px 34px; box-sizing:border-box;
+}
+.head{ display:flex; flex-direction:column; gap:12px; margin-bottom:24px; flex-shrink:0; }
+.kicker{ display:flex; align-items:center; gap:12px; font-size:19px; font-weight:700; color:var(--brand-t); line-height:1.5; }
+.kicker .k-dot{ width:9px; height:9px; border-radius:50%; background:var(--brand-t); box-shadow:0 0 0 5px color-mix(in srgb, var(--brand-t) 16%, transparent); }
+.kicker .k-en{ font-family:var(--font-code); font-size:13px; font-weight:600; letter-spacing:.18em; color:var(--t3); padding-inline-start:14px; border-inline-start:1px solid var(--bd); direction:ltr; }
+.h1{
+  margin:0; font-family:var(--font-disp); font-weight:700; font-size:66px; line-height:1.13;
+  color:var(--t1); letter-spacing:-0.004em;
+}
+.h1 .hl{ color:var(--hl); }
+.lead{ margin:0; font-size:22.5px; line-height:1.75; color:var(--t2); max-width:1560px; font-weight:400; }
+.lead.small{ font-size:21px; }
+
+/* footer */
+.ft{
+  margin-top:auto; padding-top:12px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  font-size:15.5px; color:var(--t3); flex-shrink:0;
+}
+.ft-brand{ display:flex; align-items:center; gap:10px; font-weight:600; color:var(--t2); }
+.ft-brand b{ font-weight:800; color:var(--t1); }
+.ft-logo{ width:28px; height:28px; border-radius:8px; background:var(--brand); color:#fff; display:inline-grid; place-items:center; }
+.ft-logo .material-symbols-outlined{ font-size:17px; }
+.s-dark .ft-logo{ background:rgba(255,255,255,.12); color:var(--mint); }
+.ft-right{ display:flex; align-items:center; gap:14px; }
+.ft-pg{ font-family:var(--font-code); font-size:13px; letter-spacing:.14em; color:var(--t3); direction:ltr; }
+
+/* takeaway strip */
+.take{
+  margin-top:auto; display:flex; align-items:center; gap:14px;
+  padding:13px 20px; border-radius:18px;
+  background:var(--take-bg); border:1px solid var(--take-bd); color:var(--take-fg);
+  font-size:21px; font-weight:600; line-height:1.55; flex-shrink:0;
+}
+.take b{ color:var(--take-b); font-weight:800; }
+.take-ic{ width:36px; height:36px; border-radius:11px; background:var(--brand); color:#fff; display:inline-grid; place-items:center; flex-shrink:0; }
+.take-ic .material-symbols-outlined{ font-size:20px; }
+.s-dark .take-ic{ background:var(--mint); color:var(--brand-deep); }
+.take + .ft{ margin-top:10px; }
+.take > span:last-child{ flex:1; }
+
+/* generic helpers */
+.body{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; }
+.row{ display:flex; gap:20px; }
+.grid{ display:grid; gap:18px; }
+.mt-a{ margin-top:auto; }
+.center{ align-items:center; }
+
+/* icon tiles */
+.ico{
+  width:46px; height:46px; border-radius:14px; display:inline-grid; place-items:center; flex-shrink:0;
+  background:var(--brand-soft); color:var(--brand);
+}
+.ico .material-symbols-outlined{ font-size:24px; }
+.ico.sm{ width:38px; height:38px; border-radius:11px; } .ico.sm .material-symbols-outlined{ font-size:20px; }
+.ico.lg{ width:54px; height:54px; border-radius:16px; } .ico.lg .material-symbols-outlined{ font-size:28px; }
+.ico.is-muted{ background:var(--srf-3); color:var(--text-2); }
+.ico.is-bronze{ background:var(--bronze-soft); color:var(--bronze-ink); }
+.ico.is-danger{ background:var(--danger-soft); color:var(--danger); }
+.ico.is-ok{ background:var(--ok-soft); color:var(--ok); }
+.ico.is-solid{ background:var(--brand); color:#fff; }
+.s-dark .ico{ background:rgba(255,255,255,.085); color:var(--mint); }
+.s-dark .ico.is-bronze{ background:rgba(138,101,51,.32); color:#EFD3A8; }
+.s-dark .ico.is-solid{ background:var(--mint); color:var(--brand-deep); }
+
+/* chips */
+.chip{
+  display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px;
+  font-size:15.5px; font-weight:700; line-height:1.5; white-space:nowrap;
+  background:var(--srf-3); color:var(--t2); border:1px solid transparent;
+}
+.chip .material-symbols-outlined{ font-size:17px; }
+.chip.brand{ background:var(--brand-soft); color:var(--brand-soft-text); }
+.chip.bronze{ background:var(--bronze-soft); color:var(--bronze-ink); }
+.chip.danger{ background:var(--danger-soft); color:var(--danger); }
+.chip.ok{ background:var(--ok-soft); color:var(--ok); }
+.chip.line{ background:transparent; border-color:var(--bd); color:var(--t2); }
+.chip.mono{ font-family:var(--font-code); font-size:13.5px; letter-spacing:.02em; direction:ltr; }
+.s-dark .chip{ background:rgba(255,255,255,.075); color:var(--t2); }
+.s-dark .chip.brand{ background:rgba(169,220,200,.14); color:var(--mint); }
+.s-dark .chip.line{ background:transparent; }
+
+/* cards */
+.card{
+  background:var(--srf); border:1px solid var(--bd); border-radius:22px;
+  box-shadow:0 1px 2px rgba(28,24,19,.035), 0 26px 50px -38px rgba(15,58,49,.35);
+  position:relative; box-sizing:border-box;
+}
+.s-dark .card{ box-shadow:none; background:var(--srf); }
+
+/* browser frame */
+.browser{
+  border-radius:20px; overflow:hidden; position:relative; flex-shrink:0;
+  background:#FCFAF5; border:1px solid rgba(28,24,19,.16);
+  box-shadow:0 2px 3px rgba(28,24,19,.05), 0 48px 90px -44px rgba(8,45,38,.55);
+}
+.s-dark .browser{ border-color:rgba(255,255,255,.18); box-shadow:0 50px 110px -40px rgba(0,0,0,.65); }
+.browser-bar{
+  height:36px; display:flex; align-items:center; gap:12px; padding:0 14px;
+  background:#F3EEE4; border-bottom:1px solid rgba(28,24,19,.08); direction:ltr;
+}
+.b-dots{ display:flex; gap:6px; flex-shrink:0; }
+.b-dots i{ width:10px; height:10px; border-radius:50%; background:#D3C8B6; display:block; }
+.b-dots i:nth-child(1){ background:#C98A7F; } .b-dots i:nth-child(2){ background:#D9BC7E; } .b-dots i:nth-child(3){ background:#8FB7A5; }
+.b-url{
+  flex:1; max-width:420px; margin:0 auto; height:23px; border-radius:7px;
+  background:#FCFAF5; border:1px solid rgba(28,24,19,.09);
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-family:var(--font-code); font-size:11.5px; color:#776E60; white-space:nowrap; overflow:hidden;
+  padding:0 10px;
+}
+.b-url .material-symbols-outlined{ font-size:13px; color:#8A8072; }
+.b-spacer{ width:42px; flex-shrink:0; }
+.browser-body{ position:relative; overflow:hidden; background:#F1EDE4; }
+.browser-body img{ display:block; width:100%; height:auto; }
+.browser-body.crop{ }
+.browser-body.crop img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; }
+
+/* floating chip */
+.fchip{
+  position:absolute; z-index:3; display:flex; align-items:center; gap:10px;
+  padding:9px 14px 9px 10px; border-radius:15px;
+  background:rgba(252,250,245,.96); border:1px solid rgba(28,24,19,.12);
+  box-shadow:0 16px 34px -14px rgba(8,45,38,.5);
+  font-size:14.5px; font-weight:700; color:#2B2620; line-height:1.35; backdrop-filter:blur(6px);
+}
+.fchip .fc-ic{ width:30px; height:30px; border-radius:9px; background:var(--brand-soft); color:var(--brand); display:inline-grid; place-items:center; flex-shrink:0; }
+.fchip .fc-ic .material-symbols-outlined{ font-size:17px; }
+.fchip small{ display:block; font-size:11.5px; font-weight:600; color:#7A7062; }
+.fchip b{ display:block; font-family:var(--font-disp); font-size:21px; font-weight:700; color:var(--brand); line-height:1.1; }
+
+/* ==========================================================================
+   S1 — COVER
+   ========================================================================== */
+.s1 .s{ padding:52px 104px 34px; }
+.cover-grid{ flex:1; min-height:0; display:grid; grid-template-columns:1.06fr .94fr; gap:56px; align-items:center; }
+.cover-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+.cover-tag{
+  display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.17);
+  color:#D7EAE2; font-size:16.5px; font-weight:600;
+}
+.cover-tag .material-symbols-outlined{ font-size:19px; color:var(--mint); }
+.cover-h{
+  margin:0; font-family:var(--font-disp); font-weight:700; font-size:150px; line-height:1.0;
+  color:#F8F4EA; letter-spacing:-0.01em;
+}
+.cover-h .hl{ color:var(--mint); }
+.cover-sub{
+  margin:2px 0 0; font-family:var(--font-disp); font-weight:600; font-size:53px; line-height:1.28;
+  color:#DDEBE5;
+}
+.cover-lead{ margin:6px 0 0; font-size:22.5px; line-height:1.8; color:#C6D9D1; max-width:760px; }
+.cover-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+.gchip{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 15px; border-radius:12px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  font-size:17px; font-weight:600; color:#E8F2ED;
+}
+.gchip .material-symbols-outlined{ font-size:20px; color:var(--mint); }
+.cover-stack{ position:relative; align-self:center; width:100%; max-width:760px; height:660px; }
+.cover-browser{ position:absolute; top:6px; inset-inline-end:0; width:92%; }
+.cover-browser .browser-body{ aspect-ratio:1.5; }
+.cover-card{
+  position:absolute; bottom:-6px; inset-inline-start:0; width:188px; height:auto; border-radius:18px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 34px 70px -24px rgba(0,0,0,.72), 0 0 0 6px rgba(255,255,255,.06);
+}
+.cover-float{ position:absolute; top:34px; inset-inline-start:34px; z-index:4; }
+.cover-float b{ font-size:26px; }
+
+/* ==========================================================================
+   S2 — THE HIDDEN COST
+   ========================================================================== */
+.pains{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px 18px; }
+.pain{ padding:20px 24px 18px; display:flex; flex-direction:column; gap:8px; min-height:196px; }
+.pain-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
+.pain-num{ font-family:var(--font-code); font-size:13.5px; font-weight:700; color:var(--t3); letter-spacing:.08em; }
+.pain-t{ margin:0; font-family:var(--font-disp); font-size:29px; font-weight:700; line-height:1.3; color:var(--t1); }
+.pain-d{ margin:0; font-size:17.5px; line-height:1.7; color:var(--t2); flex:1; }
+.pain-c{
+  display:flex; align-items:center; gap:7px; padding-top:10px; border-top:1px dashed var(--bd);
+  font-size:15.5px; font-weight:700; color:var(--danger);
+}
+.pain-c .material-symbols-outlined{ font-size:17px; }
+
+/* ==========================================================================
+   S3 — SINGLE SOURCE OF TRUTH (dark)
+   ========================================================================== */
+.s3 .lead{ max-width:1480px; }
+.hub-nodes{ display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; }
+.hub-node{
+  position:relative; text-align:center; padding:16px 12px 15px; border-radius:18px;
+  background:rgba(255,255,255,.055); border:1px solid var(--bd);
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+}
+.hub-node .ico{ margin-bottom:2px; }
+.hub-node b{ font-family:var(--font-disp); font-size:23px; font-weight:700; color:#F3EFE5; line-height:1.3; }
+.hub-node span.hn-sub{ font-size:14.5px; line-height:1.55; color:#B9CEC5; }
+.hub-node::after{
+  content:""; position:absolute; right:50%; bottom:-19px; width:2px; height:19px;
+  background:linear-gradient(rgba(169,220,200,.5), rgba(169,220,200,.28));
+}
+.hub-collector{ height:2px; margin:19px 8.4% 0; background:linear-gradient(90deg, transparent, rgba(169,220,200,.45) 10%, rgba(169,220,200,.45) 90%, transparent); }
+.hub-bar-wrap{ display:flex; justify-content:center; margin-top:20px; position:relative; }
+.hub-bar-wrap::before{ content:""; position:absolute; top:-20px; right:50%; width:2px; height:20px; background:rgba(169,220,200,.45); }
+.hub-bar{
+  display:flex; align-items:center; gap:16px; padding:13px 22px 13px 16px; border-radius:18px;
+  background:linear-gradient(100deg, rgba(169,220,200,.16), rgba(169,220,200,.06));
+  border:1px solid rgba(169,220,200,.34); box-shadow:0 24px 50px -30px rgba(0,0,0,.6);
+}
+.hub-bar .ico{ background:var(--mint); color:var(--brand-deep); }
+.hub-bar b{ font-family:var(--font-disp); font-size:31px; font-weight:700; color:#F8F4EA; line-height:1.25; }
+.hub-bar span{ font-size:16.5px; color:#BFD5CC; }
+.hub-bar .hb-sep{ width:1px; height:36px; background:rgba(255,255,255,.16); }
+.hub-out{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px; }
+.hub-out div{
+  display:flex; align-items:center; gap:10px; padding:11px 15px; border-radius:14px;
+  background:rgba(255,255,255,.045); border:1px solid var(--bd-soft);
+  font-size:17px; font-weight:600; color:#DDEAE4;
+}
+.hub-out .material-symbols-outlined{ font-size:20px; color:var(--mint); }
+
+/* ==========================================================================
+   S4 — PHILOSOPHY
+   ========================================================================== */
+.phil{ display:grid; grid-template-columns:1fr 46px 1.16fr 46px 1fr; align-items:stretch; gap:0; }
+.phil-col{ padding:22px 22px 20px; display:flex; flex-direction:column; gap:12px; border-radius:22px; }
+.phil-col.feature{
+  background:linear-gradient(175deg, #0F5A4F, #0A4239); color:#F2F6F2;
+  border:1px solid rgba(15,90,79,.5);
+  box-shadow:0 36px 66px -34px rgba(8,45,38,.55);
+}
+.phil-col.feature .pt{ color:#F8F4EA; }
+.phil-col.feature .ps{ color:#BFD8CE; }
+.parrow{ display:grid; place-items:center; color:var(--brand); opacity:.75; }
+.parrow .material-symbols-outlined{ font-size:30px; }
+.pt{ margin:0; font-family:var(--font-disp); font-size:30px; font-weight:700; line-height:1.25; color:var(--t1); }
+.ps{ margin:0; font-size:16px; line-height:1.6; color:var(--t3); }
+.phil-col.feature .ico{ background:rgba(255,255,255,.12); color:var(--mint); }
+.file-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+.file-item{
+  display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px;
+  background:var(--srf-2); border:1px solid var(--bd-soft);
+  font-size:14.5px; font-weight:600; color:var(--t2);
+}
+.ftag{
+  font-family:var(--font-code); font-size:10.5px; font-weight:700; letter-spacing:.02em;
+  padding:3px 6px; border-radius:6px; background:#ECE5D8; color:#564D3F; direction:ltr; flex-shrink:0;
+}
+.ftag.b{ background:var(--brand-soft); color:var(--brand-soft-text); }
+.ftag.o{ background:var(--bronze-soft); color:var(--bronze-ink); }
+.phil-note{
+  margin-top:auto; display:flex; align-items:flex-start; gap:8px; padding-top:11px; border-top:1px solid var(--bd-soft);
+  font-size:15px; line-height:1.6; color:var(--t3);
+}
+.phil-note .material-symbols-outlined{ font-size:18px; color:var(--brand); margin-top:2px; }
+.eng-list{ display:flex; flex-direction:column; gap:8px; margin-top:2px; }
+.eng-row{
+  display:grid; grid-template-columns:1fr 24px 1.15fr; align-items:center; gap:8px;
+  padding:9px 12px; border-radius:13px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.09);
+}
+.eng-in{ display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:700; color:#F5F1E7; }
+.eng-in .material-symbols-outlined{ font-size:19px; color:var(--mint); }
+.eng-row > .material-symbols-outlined{ font-size:17px; color:rgba(255,255,255,.4); }
+.eng-out{ font-size:15px; font-weight:500; line-height:1.5; color:#C9DED6; }
+.phil-col.feature .phil-note{ border-top-color:rgba(255,255,255,.14); color:#BFD8CE; }
+.phil-col.feature .phil-note .material-symbols-outlined{ color:var(--mint); }
+.kpi-mini{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+.kpi-mini div{
+  padding:10px 12px 9px; border-radius:13px; background:var(--srf-2); border:1px solid var(--bd-soft);
+  display:flex; flex-direction:column; gap:1px;
+}
+.kpi-mini b{ font-family:var(--font-disp); font-size:31px; font-weight:700; line-height:1.15; color:var(--brand); }
+.kpi-mini span{ font-size:13.5px; font-weight:600; color:var(--t3); line-height:1.45; }
+.principles{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px; }
+.principle{
+  display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:14px;
+  background:var(--srf); border:1px solid var(--bd); font-size:17.5px; font-weight:700; color:var(--t1);
+}
+.principle .material-symbols-outlined{ font-size:21px; color:var(--brand); }
+
+/* ==========================================================================
+   S5 — WHAT YOU GET
+   ========================================================================== */
+.caps{ display:grid; grid-template-columns:repeat(5, 1fr); gap:16px; }
+.cap{ padding:22px 20px 20px; display:flex; flex-direction:column; gap:10px; min-height:430px; }
+.cap-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+.cap-num{ font-family:var(--font-code); font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--t3); }
+.cap h2{ margin:0; font-family:var(--font-disp); font-size:29px; font-weight:700; line-height:1.28; color:var(--t1); }
+.cap p{ margin:0; font-size:17px; line-height:1.72; color:var(--t2); flex:1; }
+.cap-res{
+  display:flex; align-items:flex-start; gap:8px; padding-top:12px; border-top:1px dashed var(--bd);
+  font-size:15.5px; font-weight:700; line-height:1.55; color:var(--brand-soft-text);
+}
+.cap-res .material-symbols-outlined{ font-size:19px; color:var(--brand); margin-top:1px; }
+
+/* ==========================================================================
+   S6 — ROLE-BASED WORKSPACES
+   ========================================================================== */
+.roles-split{ display:grid; grid-template-columns:minmax(0,1fr) 830px; gap:34px; align-items:center; }
+.roles-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.role-card{ padding:17px 18px 16px; display:flex; flex-direction:column; gap:8px; }
+.role-card .rc-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.role-card h2{ margin:0; font-family:var(--font-disp); font-size:26px; font-weight:700; line-height:1.3; color:var(--t1); }
+.role-card p{ margin:0; font-size:15.5px; line-height:1.65; color:var(--t2); }
+.role-card.is-active{ border-color:rgba(15,90,79,.32); background:linear-gradient(170deg, #FCFAF5, #EEF4EE); }
+.role-card.is-next{ background:var(--srf-2); box-shadow:none; }
+.role-card.is-next h2{ color:var(--t2); }
+.role-foot{ margin-top:12px; display:flex; align-items:center; gap:8px; font-size:15px; color:var(--t3); }
+.role-foot .material-symbols-outlined{ font-size:18px; color:var(--brand); }
+
+/* ==========================================================================
+   SPLIT LAYOUT (slides 7, 8, 10, 11)
+   ========================================================================== */
+.split{ display:grid; grid-template-columns:minmax(0,1fr) 1000px; gap:26px; align-items:center; }
+.split > *, .notes > *, .assure > *, .bim-split > *, .roles-split > *, .cons > *{ min-width:0; }
+.split.wide-r{ grid-template-columns:1fr 790px; }
+.notes{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.note{ padding:16px 17px 15px; display:flex; flex-direction:column; gap:7px; border-radius:19px; }
+.note-top{ display:flex; align-items:center; gap:10px; }
+.note-num{ font-family:var(--font-code); font-size:12.5px; font-weight:700; color:var(--brand); letter-spacing:.06em; }
+.note h2{ margin:0; font-family:var(--font-disp); font-size:24px; font-weight:700; line-height:1.3; color:var(--t1); }
+.note p{ margin:0; font-size:15.5px; line-height:1.68; color:var(--t2); }
+.frame-rel{ position:relative; }
+.frame-rel .fchip{ top:14px; inset-inline-start:14px; }
+.frame-rel .fchip.b{ bottom:14px; top:auto; inset-inline-start:auto; inset-inline-end:14px; }
+.s8 .split{ grid-template-columns:minmax(0,1fr) 972px; }
+
+/* ==========================================================================
+   S9 — CONSTRUCTION DASHBOARD
+   ========================================================================== */
+.cons{ display:grid; grid-template-columns:650px 1012px; justify-content:space-between; gap:20px; align-items:center; flex:1; min-height:0; }
+.cons-side{ display:flex; flex-direction:column; gap:14px; min-height:0; }
+.cons-stats{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
+.stat{ padding:13px 14px 12px; border-radius:17px; display:flex; flex-direction:column; gap:2px; }
+.stat b{ font-family:var(--font-disp); font-size:35px; font-weight:700; line-height:1.15; color:var(--brand); }
+.stat span{ font-size:14px; font-weight:600; color:var(--t3); line-height:1.45; }
+.cons-bullets{ display:flex; flex-direction:column; gap:8px; }
+.cb{ display:flex; align-items:flex-start; gap:9px; font-size:16px; line-height:1.6; color:var(--t2); }
+.cb .material-symbols-outlined{ font-size:19px; color:var(--brand); margin-top:2px; }
+.cons-main{ display:flex; flex-direction:column; min-height:0; }
+.cons-main .browser{ width:1012px; }
+
+/* ==========================================================================
+   S11 — LETTERS & MINUTES
+   ========================================================================== */
+.thread{ display:flex; flex-direction:column; gap:11px; }
+.letter{
+  padding:13px 16px 12px; border-radius:18px; display:flex; flex-direction:column; gap:5px;
+  border-inline-start:4px solid var(--brand);
+}
+.letter.is-in{ border-inline-start-color:var(--bronze); }
+.letter.is-mm{ border-inline-start-color:var(--ok); }
+.letter-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.letter-top .lt-kind{ font-size:13.5px; font-weight:800; color:var(--brand); }
+.letter.is-in .lt-kind{ color:var(--bronze-ink); }
+.letter.is-mm .lt-kind{ color:var(--ok); }
+.lt-date{ font-family:var(--font-code); font-size:12px; color:var(--t3); direction:ltr; }
+.letter h2{ margin:0; font-family:var(--font-disp); font-size:22px; font-weight:700; line-height:1.35; color:var(--t1); }
+.letter p{ margin:0; font-size:14px; line-height:1.6; color:var(--t3); }
+.letter p b{ color:var(--t2); font-weight:700; }
+.thread-foot{ margin-top:2px; font-size:14.5px; color:var(--t3); display:flex; align-items:center; gap:7px; }
+.thread-foot .material-symbols-outlined{ font-size:17px; color:var(--brand); }
+
+/* ==========================================================================
+   S12 — BIM COORDINATION
+   ========================================================================== */
+.bim-split{ display:grid; grid-template-columns:minmax(0,1fr) 776px; gap:26px; align-items:center; }
+.bim-intro{ display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+.bim-intro .cb{ font-size:16.5px; }
+.clashes{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.clash{ padding:13px 15px 12px; border-radius:17px; display:flex; flex-direction:column; gap:6px; border-inline-start:4px solid var(--danger); }
+.clash-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.clash-code{ font-family:var(--font-code); font-size:13px; font-weight:700; color:#fff; background:var(--brand); padding:3px 8px; border-radius:7px; direction:ltr; }
+.clash h2{ margin:0; font-family:var(--font-disp); font-size:22px; font-weight:700; line-height:1.32; color:var(--t1); }
+.clash p{ margin:0; font-size:14px; line-height:1.6; color:var(--t3); }
+.clash small{ font-size:13px; color:var(--t3); display:flex; align-items:center; gap:5px; }
+.clash small .material-symbols-outlined{ font-size:15px; }
+.bim-note{ margin-top:11px; font-size:14.5px; color:var(--t3); line-height:1.6; display:flex; gap:7px; align-items:flex-start; }
+.bim-note .material-symbols-outlined{ font-size:17px; color:var(--brand); margin-top:2px; }
+
+/* ==========================================================================
+   S13 — APPROVALS & FINANCIAL ASSURANCE
+   ========================================================================== */
+.assure{ display:grid; grid-template-columns:476px minmax(0,1fr); gap:28px; align-items:center; }
+.assure-steps{ display:flex; flex-direction:column; gap:11px; }
+.astep{ padding:14px 16px 13px; border-radius:18px; display:flex; gap:12px; align-items:flex-start; }
+.astep .ico{ margin-top:1px; }
+.astep h2{ margin:0 0 2px; font-family:var(--font-disp); font-size:23px; font-weight:700; line-height:1.3; color:var(--t1); }
+.astep p{ margin:0; font-size:15px; line-height:1.62; color:var(--t2); }
+.flowline{ display:flex; align-items:center; gap:8px; margin-top:4px; padding:10px 14px; border-radius:14px; background:var(--srf-2); border:1px dashed var(--bd); font-size:14.5px; font-weight:700; color:var(--brand-soft-text); }
+.flowline .material-symbols-outlined{ font-size:18px; color:var(--brand); }
+.flowline .fl-arrow{ font-size:15px; color:var(--t3); margin:0 1px; }
+
+/* ==========================================================================
+   S14 — R&D / KPI CO-DESIGN
+   ========================================================================== */
+.rd-track{ display:grid; grid-template-columns:repeat(5, 1fr); gap:14px; position:relative; padding-top:6px; }
+.rd-track::before{
+  content:""; position:absolute; top:34px; right:8%; left:8%; height:3px; border-radius:2px;
+  background:linear-gradient(90deg, rgba(15,90,79,.18), rgba(15,90,79,.55) 50%, rgba(15,90,79,.18));
+}
+.rd-step{ position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; }
+.rd-dot{
+  width:58px; height:58px; border-radius:50%; display:grid; place-items:center; position:relative; z-index:1;
+  background:var(--brand); color:#fff; font-family:var(--font-disp); font-size:27px; font-weight:700;
+  box-shadow:0 0 0 7px var(--ivory), 0 12px 22px -12px rgba(15,90,79,.65);
+}
+.rd-step.is-future .rd-dot{ background:var(--srf); color:var(--brand); border:2px solid var(--brand); }
+.rd-card{ padding:14px 15px 14px; border-radius:18px; width:100%; flex:1; display:flex; flex-direction:column; gap:6px; text-align:right; }
+.rd-card h2{ margin:0; font-family:var(--font-disp); font-size:24px; font-weight:700; line-height:1.3; color:var(--t1); }
+.rd-card p{ margin:0; font-size:15px; line-height:1.65; color:var(--t2); }
+.rd-card .rd-tag{ font-size:12.5px; font-weight:700; color:var(--brand-soft-text); background:var(--brand-soft); padding:2px 9px; border-radius:999px; width:fit-content; margin-top:auto; }
+.rd-bottom{ display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-top:16px; }
+.rd-box{ padding:15px 18px 14px; border-radius:18px; display:flex; flex-direction:column; gap:7px; }
+.rd-box h3{ margin:0; font-family:var(--font-disp); font-size:23px; font-weight:700; color:var(--t1); display:flex; align-items:center; gap:8px; }
+.rd-box h3 .material-symbols-outlined{ font-size:21px; color:var(--brand); }
+.rd-box ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; }
+.rd-box li{ display:flex; gap:8px; align-items:flex-start; font-size:15.5px; line-height:1.62; color:var(--t2); }
+.rd-box li .material-symbols-outlined{ font-size:17px; color:var(--brand); margin-top:3px; }
+.rd-chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:2px; }
+
+/* ==========================================================================
+   S15 — ROADMAP & PILOT
+   ========================================================================== */
+.phases{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; position:relative; }
+.phase{ padding:19px 19px 17px; display:flex; flex-direction:column; gap:9px; min-height:352px; }
+.phase-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px; }
+.phase-id{ font-family:var(--font-disp); font-size:44px; font-weight:700; line-height:1; color:var(--brand-t); opacity:.74; }
+.phase.is-now{ background:linear-gradient(170deg, #0F5A4F, #0A4239); border-color:rgba(15,90,79,.6); color:#EEF5F1; box-shadow:0 36px 66px -32px rgba(8,45,38,.55); }
+.phase.is-now .phase-id{ color:var(--mint); opacity:.85; }
+.phase.is-now h2{ color:#F8F4EA; }
+.phase.is-now p{ color:#C6DBD3; }
+.phase.is-now .ph-list li{ color:#DCEBE5; }
+.phase.is-now .ph-list .material-symbols-outlined{ color:var(--mint); }
+.phase.is-now .chip{ background:rgba(255,255,255,.12); color:#E6F3ED; }
+.phase h2{ margin:0; font-family:var(--font-disp); font-size:28px; font-weight:700; line-height:1.28; color:var(--t1); }
+.phase p{ margin:0; font-size:15.5px; line-height:1.68; color:var(--t2); }
+.ph-list{ margin:auto 0 0; padding:11px 0 0; border-top:1px dashed var(--bd); list-style:none; display:flex; flex-direction:column; gap:5px; }
+.ph-list li{ display:flex; gap:7px; align-items:flex-start; font-size:14.5px; line-height:1.55; color:var(--t2); }
+.ph-list .material-symbols-outlined{ font-size:17px; color:var(--brand); margin-top:2px; }
+.phase.is-now .ph-list{ border-top-color:rgba(255,255,255,.18); }
+
+/* ==========================================================================
+   S16 — CLOSING / THANK YOU (dark)
+   ========================================================================== */
+.s16 .head{ margin-bottom:18px; }
+.close-vals{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+.cv-card{
+  padding:20px 20px 18px; border-radius:22px; background:rgba(255,255,255,.055);
+  border:1px solid var(--bd); display:flex; flex-direction:column; gap:8px; min-height:238px;
+}
+.cv-card .ico{ background:rgba(255,255,255,.09); color:var(--mint); }
+.cv-card h2{ margin:2px 0 0; font-family:var(--font-disp); font-size:30px; font-weight:700; line-height:1.3; color:#F8F4EA; }
+.cv-card p{ margin:0; font-size:16px; line-height:1.68; color:#BDD3CA; }
+.s16 .body{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+.thanks{
+  margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  padding:14px 20px; border-radius:20px;
+  background:linear-gradient(100deg, rgba(169,220,200,.15), rgba(255,255,255,.055));
+  border:1px solid rgba(169,220,200,.3);
+}
+.thanks-main{ display:flex; align-items:center; gap:13px; }
+.thanks-ic{ width:42px; height:42px; border-radius:13px; background:var(--mint); color:var(--brand-deep); display:inline-grid; place-items:center; flex-shrink:0; }
+.thanks-ic .material-symbols-outlined{ font-size:23px; }
+.thanks-main b{ display:block; font-family:var(--font-disp); font-size:27px; font-weight:700; line-height:1.25; color:#F8F4EA; }
+.thanks-main span.d{ display:block; font-size:15.5px; line-height:1.55; color:#BFD5CC; margin-top:1px; }
+.thanks-chips{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.thanks-chips .chip{ background:rgba(255,255,255,.075); color:#DCECE5; font-size:15px; padding:7px 13px; }
+.thanks-chips .chip .material-symbols-outlined{ color:var(--mint); }
+.thanks + .ft{ margin-top:12px; }
+
+/* ==========================================================================
+   PRINT — keep Baran Warm colours when exporting to PDF
+   ========================================================================== */
+@media print{
+  /* make every slide printable (overrides the framework's .slide:not(.active) hide rule) */
+  .slide, .slide:not(.active){ display:flex !important; flex-direction:column !important; }
+  .slide{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .ft, .take{ break-inside:avoid; }
+  *{ animation:none !important; transition:none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div class="deck-stage" id="deck-stage">
+
+<!-- ============ 01 — COVER (DARK) ============ -->
+<section class="slide s-dark s1" data-screen-label="01 یک نسخه از حقیقت">
+  <div class="dots-bg dots-dark" aria-hidden="true"></div>
+  <div class="s">
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <span class="cover-tag"><span class="material-symbols-outlined">verified</span> نسخه ویژه ذی‌نفعان و سرمایه‌گذاران · آذر ۱۴۰۵</span>
+        <h1 class="cover-h">یک نسخه<br><span class="hl">از حقیقت</span></h1>
+        <p class="cover-sub">برای همه پروژه‌ها، همه نقش‌ها، همه شرکا</p>
+        <p class="cover-lead">XONE همه اسناد، نامه‌ها، مدل‌ها، صورت‌وضعیت‌ها و تصمیم‌های پروژه را در یک منبع واحد گرد هم می‌آورد؛ تا سرمایه‌گذار و مدیران ارشد همیشه تصویر واقعی، لحظه‌ای و قابل استناد پروژه را ببینند.</p>
+        <div class="cover-chips">
+          <span class="gchip"><span class="material-symbols-outlined">hub</span>منبع واحد حقیقت</span>
+          <span class="gchip"><span class="material-symbols-outlined">history</span>کنترل کامل اسناد و تغییرات</span>
+          <span class="gchip"><span class="material-symbols-outlined">dashboard_customize</span>داشبورد اختصاصی هر نقش</span>
+        </div>
+      </div>
+      <div class="cover-stack">
+        <div class="browser cover-browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / baran-kish / dashboard</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/design-dashboard.webp" alt="داشبورد مدیر طراحی XONE — پروژه باران کیش"></div>
+        </div>
+        <div class="cover-float fchip"><span class="fc-ic"><span class="material-symbols-outlined">trending_up</span></span><span><small>پیشرفت مصوب کل</small><b>۳۰٪</b></span></div>
+        <img class="cover-card" src="assets/ui/kish-card.webp" alt="کارت پروژه باران کیش در پورتفوی XONE">
+      </div>
+    </div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۱ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 02 — THE HIDDEN COST ============ -->
+<section class="slide" data-screen-label="02 هزینه پنهان امروز">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>واقعیت امروز<span class="k-en">THE HIDDEN COST</span></div>
+      <h1 class="h1">پروژه‌ها پیش می‌روند؛ اما <span class="hl">حقیقت</span> کجاست؟</h1>
+      <p class="lead">هزینه پنهان هر پروژه ساخت، پراکندگی فایل‌ها نیست؛ تصمیم‌هایی است که با تصویر ناقص و دیر گرفته می‌شوند.</p>
+    </header>
+
+    <div class="pains">
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۱</span><span class="ico is-bronze"><span class="material-symbols-outlined">folder_off</span></span></div>
+        <h2 class="pain-t">هر کس یک نسخه دارد</h2>
+        <p class="pain-d">فایل‌ها میان ایمیل، پیام‌رسان، فلش و درایوها پخش است؛ معلوم نیست کدام نسخه معتبر است.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>دوباره‌کاری و توقف کار</div>
+      </article>
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۲</span><span class="ico is-danger"><span class="material-symbols-outlined">person_off</span></span></div>
+        <h2 class="pain-t">مسئولیت تایید گم می‌شود</h2>
+        <p class="pain-d">روشن نیست چه کسی باید بررسی و تایید کند و مهلت آن تا چه زمانی است.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>تاخیر زنجیره‌ای و نقض مهلت قراردادی</div>
+      </article>
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۳</span><span class="ico is-danger"><span class="material-symbols-outlined">warning</span></span></div>
+        <h2 class="pain-t">تداخل‌ها در کارگاه کشف می‌شوند</h2>
+        <p class="pain-d">برخورد رشته‌ها وقتی دیده می‌شود که هزینه اجرا شده است.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>دستور تغییر، ادعا و اختلاف</div>
+      </article>
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۴</span><span class="ico is-bronze"><span class="material-symbols-outlined">calculate</span></span></div>
+        <h2 class="pain-t">تطبیق مالی دستی</h2>
+        <p class="pain-d">صورت‌وضعیت با پیشرفت واقعی به‌صورت دستی مقایسه می‌شود.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>خطای انسانی و کشمکش با پیمانکار</div>
+      </article>
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۵</span><span class="ico is-muted"><span class="material-symbols-outlined">visibility_off</span></span></div>
+        <h2 class="pain-t">گزارش‌ها از واقعیت عقب‌ترند</h2>
+        <p class="pain-d">مدیر ارشد گزارش هفتگی یا ماهانه می‌گیرد؛ تصمیم با تصویری از گذشته گرفته می‌شود.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>تصمیم دیرهنگام و ناقص</div>
+      </article>
+      <article class="card pain">
+        <div class="pain-top"><span class="pain-num">۰۶</span><span class="ico is-muted"><span class="material-symbols-outlined">cloud_off</span></span></div>
+        <h2 class="pain-t">ریسک حاکمیت داده</h2>
+        <p class="pain-d">داده‌های حساس مهندسی و مالی روی سرویس‌های بیرونی نگهداری می‌شود.</p>
+        <div class="pain-c"><span class="material-symbols-outlined">arrow_back</span>نگرانی امنیتی و عدم انطباق سازمانی</div>
+      </article>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">account_tree</span></span><span>هر شش مسئله یک ریشه مشترک دارند: <b>نبود یک منبع واحد و قابل اتکا.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۲ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 03 — SINGLE SOURCE OF TRUTH (DARK) ============ -->
+<section class="slide s-dark s3" data-screen-label="03 منبع واحد حقیقت">
+  <div class="dots-bg dots-dark" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>XONE · تغییر بنیادی<span class="k-en">THE SINGLE SOURCE OF TRUTH</span></div>
+      <h1 class="h1">از ده‌ها روایت پراکنده، به <span class="hl">یک نسخه از حقیقت</span></h1>
+      <p class="lead">هر مدرک، نامه، مدل، صورت‌وضعیت و صورت‌جلسه در یک محیط مشترک ثبت می‌شود؛ هر عدد روی داشبورد با یک کلیک به فایل اصلی و مسئول آن برمی‌گردد.</p>
+    </header>
+
+    <div class="body">
+      <div class="hub-nodes">
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">insights</span></span>
+          <b>مدیر ارشد و سرمایه‌گذار</b>
+          <span class="hn-sub">تصویر کلان سبد و ریسک‌ها</span>
+        </div>
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">design_services</span></span>
+          <b>مدیریت طراحی و CDE</b>
+          <span class="hn-sub">مدل‌ها، نقشه‌ها و تاییدات فنی</span>
+        </div>
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">engineering</span></span>
+          <b>مدیریت ساخت و کارگاه</b>
+          <span class="hn-sub">برنامه، اجرا و صورت‌وضعیت‌ها</span>
+        </div>
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">account_balance</span></span>
+          <b>مالی و قراردادها</b>
+          <span class="hn-sub">پرداخت‌ها، کسور و تعهدات</span>
+        </div>
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">architecture</span></span>
+          <b>مشاوران و همکاران طراحی</b>
+          <span class="hn-sub">ثبت مدارک و پاسخ به استعلام‌ها</span>
+        </div>
+        <div class="hub-node">
+          <span class="ico"><span class="material-symbols-outlined">foundation</span></span>
+          <b>پیمانکاران و تامین‌کنندگان</b>
+          <span class="hn-sub">مدارک اجرا و صورت‌وضعیت‌ها</span>
+        </div>
+      </div>
+      <div class="hub-collector" aria-hidden="true"></div>
+      <div class="hub-bar-wrap">
+        <div class="hub-bar">
+          <span class="ico"><span class="material-symbols-outlined">hub</span></span>
+          <b>XONE — محیط داده مشترک باران</b>
+          <span class="hb-sep" aria-hidden="true"></span>
+          <span>ثبت یک‌بار · خواندن برای همه · ردیابی هر تغییر</span>
+        </div>
+      </div>
+      <div class="hub-out">
+        <div><span class="material-symbols-outlined">check_circle</span>همه از یک داده می‌خوانند و در همان ثبت می‌کنند</div>
+        <div><span class="material-symbols-outlined">manage_search</span>هر تغییر، مسئول و تاریخ مشخص دارد</div>
+        <div><span class="material-symbols-outlined">bolt</span>گزارش همیشه به‌روز است — بدون بازسازی دستی</div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">handshake</span></span><span>اختلاف نسخه، دعوای اعداد و گزارش‌های ناهم‌خوان — <b>تمام می‌شود.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۳ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 04 — OUR PHILOSOPHY ============ -->
+<section class="slide" data-screen-label="04 فلسفه ما">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>فلسفه ما<span class="k-en">NO NEW HABITS · ORIGINAL FILES STAY ORIGINAL</span></div>
+      <h1 class="h1">فایل اصلی شما دست‌نخورده می‌ماند؛ ما از دل آن <span class="hl">داده</span> می‌سازیم</h1>
+      <p class="lead">تیم‌ها با همان ابزارها و همان فایل‌ها کار می‌کنند. XONE فرم تحمیلی ندارد؛ فایل واقعی پروژه را می‌خواند، اعتبارسنجی می‌کند و آن را به عددی قابل اتکا برای تصمیم‌گیری تبدیل می‌کند.</p>
+    </header>
+
+    <div class="phil">
+      <div class="card phil-col">
+        <span class="ico is-bronze"><span class="material-symbols-outlined">folder_open</span></span>
+        <h2 class="pt">فایل‌ها؛ همان که هستند</h2>
+        <p class="ps">سند اصلی با اعتبار حقوقی خودش نگه داشته می‌شود؛ بدون تغییر در ابزار و روش کار تیم‌ها.</p>
+        <div class="file-grid">
+          <span class="file-item"><span class="ftag b">RVT</span>مدل Revit</span>
+          <span class="file-item"><span class="ftag b">IFC</span>مدل هماهنگ / NWD</span>
+          <span class="file-item"><span class="ftag o">DWG</span>نقشه‌های AutoCAD</span>
+          <span class="file-item"><span class="ftag">XLSX</span>صورت‌وضعیت مالی</span>
+          <span class="file-item"><span class="ftag o">MPP</span>برنامه MS Project</span>
+          <span class="file-item"><span class="ftag">PDF</span>نامه، صورت‌جلسه و اسکن</span>
+        </div>
+        <div class="phil-note"><span class="material-symbols-outlined">lock</span><span>نسخه اصلی هر مدرک، سند مرجع و قابل استناد باقی می‌ماند.</span></div>
+      </div>
+
+      <div class="parrow"><span class="material-symbols-outlined">arrow_back</span></div>
+
+      <div class="phil-col feature">
+        <span class="ico"><span class="material-symbols-outlined">settings_suggest</span></span>
+        <h2 class="pt">موتور تخصصی هر نوع فایل</h2>
+        <p class="ps">هر فایل به زبان خودش خوانده و اعتبارسنجی می‌شود — از مدل سه‌بعدی تا نامه امضاشده.</p>
+        <div class="eng-list">
+          <div class="eng-row"><span class="eng-in"><span class="material-symbols-outlined">view_in_ar</span>مدل و نقشه</span><span class="material-symbols-outlined">arrow_back</span><span class="eng-out">اجزا، سطح توسعه و تداخل رشته‌ها</span></div>
+          <div class="eng-row"><span class="eng-in"><span class="material-symbols-outlined">bar_chart</span>برنامه زمان‌بندی</span><span class="material-symbols-outlined">arrow_back</span><span class="eng-out">وظایف، مایل‌استون و درصد پیشرفت</span></div>
+          <div class="eng-row"><span class="eng-in"><span class="material-symbols-outlined">request_quote</span>صورت‌وضعیت مالی</span><span class="material-symbols-outlined">arrow_back</span><span class="eng-out">آیتم‌ها، کسور و تطبیق با مدل</span></div>
+          <div class="eng-row"><span class="eng-in"><span class="material-symbols-outlined">description</span>نامه و صورت‌جلسه</span><span class="material-symbols-outlined">arrow_back</span><span class="eng-out">فرستنده، تاریخ، موضوع و مسئول</span></div>
+        </div>
+        <div class="phil-note"><span class="material-symbols-outlined">auto_awesome</span><span>بدون بازتایپ دستی و بدون فرم‌های تکراری؛ فایل، خودش منبع داده است.</span></div>
+      </div>
+
+      <div class="parrow"><span class="material-symbols-outlined">arrow_back</span></div>
+
+      <div class="card phil-col">
+        <span class="ico"><span class="material-symbols-outlined">dashboard</span></span>
+        <h2 class="pt">داشبورد زنده و عددهای قابل کلیک</h2>
+        <p class="ps">خروجی، عددی است که هر لحظه از فایل واقعی ساخته می‌شود؛ روی هر عدد کلیک کنید، سند اصلی باز می‌شود.</p>
+        <div class="kpi-mini">
+          <div><b>۳۰٪</b><span>پیشرفت مصوب کل</span></div>
+          <div><b>۲ از ۹</b><span>مایل‌استون تکمیل‌شده</span></div>
+          <div><b>۵۶۶</b><span>روز بازه برنامه</span></div>
+          <div><b>۱۵</b><span>مدرک واقعی PMO</span></div>
+        </div>
+        <div class="phil-note"><span class="material-symbols-outlined">ads_click</span><span>هر عدد ← فایل اصلی، فرستنده و تاریخ تغییر.</span></div>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><span class="material-symbols-outlined">touch_app</span>بدون تغییر عادات تیم‌ها</div>
+      <div class="principle"><span class="material-symbols-outlined">keyboard_hide</span>بدون ورود دوباره داده</div>
+      <div class="principle"><span class="material-symbols-outlined">dns</span>میزبانی روی سرورهای داخلی هلدینگ</div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">link</span></span><span>هر عددی که می‌بینید، یک سند پشت آن است — <b>نه یک گزارش دستی.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۴ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 05 — WHAT YOU GET ============ -->
+<section class="slide" data-screen-label="05 چه چیزی به دست می‌آورید">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>ارزش برای هلدینگ<span class="k-en">WHAT YOU GET</span></div>
+      <h1 class="h1">کنترل، شفافیت و هماهنگی — در <span class="hl">یک سامانه</span></h1>
+      <p class="lead">XONE فقط یک آرشیو نیست؛ میزکار مشترک مدیران، مشاوران و پیمانکاران است. پنج چیزی که از روز اول به دست می‌آورید:</p>
+    </header>
+
+    <div class="caps">
+      <article class="card cap">
+        <div class="cap-top"><span class="cap-num">۰۱</span><span class="ico"><span class="material-symbols-outlined">hub</span></span></div>
+        <h2>منبع واحد حقیقت</h2>
+        <p>همه مدارک، نامه‌ها، مدل‌ها و اعداد پروژه در یک محیط؛ همه نقش‌ها از یک داده می‌خوانند و در همان ثبت می‌کنند.</p>
+        <div class="cap-res"><span class="material-symbols-outlined">check_circle</span>یک روایت مشترک از پروژه</div>
+      </article>
+      <article class="card cap">
+        <div class="cap-top"><span class="cap-num">۰۲</span><span class="ico"><span class="material-symbols-outlined">history</span></span></div>
+        <h2>کنترل کامل اسناد و تغییرات</h2>
+        <p>هر نسخه، ویرایش، مسئول و تاریخ ثبت می‌شود؛ می‌دانید کدام نسخه معتبر است و چه کسی آن را تغییر داد.</p>
+        <div class="cap-res"><span class="material-symbols-outlined">check_circle</span>پاسخ به «چه کسی؟» و «کدام نسخه؟» در چند ثانیه</div>
+      </article>
+      <article class="card cap">
+        <div class="cap-top"><span class="cap-num">۰۳</span><span class="ico"><span class="material-symbols-outlined">forward_to_inbox</span></span></div>
+        <h2>نامه‌های رسمی و مکاتبات طراحی</h2>
+        <p>نامه‌های صادره و وارده، مکاتبات مشاور و کارفرما و صورت‌جلسات، با موضوع، مسئول، مهلت و وضعیت پیگیری.</p>
+        <div class="cap-res"><span class="material-symbols-outlined">check_circle</span>هیچ نامه‌ای در ایمیل افراد گم نمی‌شود</div>
+      </article>
+      <article class="card cap">
+        <div class="cap-top"><span class="cap-num">۰۴</span><span class="ico"><span class="material-symbols-outlined">dashboard_customize</span></span></div>
+        <h2>داشبورد اختصاصی هر نقش</h2>
+        <p>مدیر ارشد، مدیر طراحی و مدیر ساخت هر کدام نمای خود را می‌بینند؛ فقط آنچه برای تصمیم آن‌ها لازم است.</p>
+        <div class="cap-res"><span class="material-symbols-outlined">check_circle</span>هر کس با داده درست، تصمیم می‌گیرد</div>
+      </article>
+      <article class="card cap">
+        <div class="cap-top"><span class="cap-num">۰۵</span><span class="ico"><span class="material-symbols-outlined">handshake</span></span></div>
+        <h2>هماهنگی با مشاوران و پیمانکاران</h2>
+        <p>شرکای بیرونی در همان محیط کار می‌کنند؛ تداخل‌ها، درخواست‌ها و تاییدات سابقه مشترک و قابل استناد دارند.</p>
+        <div class="cap-res"><span class="material-symbols-outlined">check_circle</span>واقعیت مشترک به‌جای اختلاف روایت‌ها</div>
+      </article>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">verified</span></span><span>این‌ها ادعا نیستند؛ در ادامه، هر پنج قابلیت را روی <b>محیط واقعی محصول و داده‌های پروژه باران کیش</b> می‌بینید.</span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۵ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 06 — ROLE-BASED WORKSPACES ============ -->
+<section class="slide" data-screen-label="06 داشبورد هر نقش">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>داشبورد بر اساس نقش<span class="k-en">ROLE-BASED WORKSPACES</span></div>
+      <h1 class="h1">هر نقش، داشبورد خودش — از <span class="hl">یک داده واحد</span></h1>
+      <p class="lead">مدیر ارشد تصویر کلان سبد را می‌بیند؛ مدیر طراحی صف تایید و تداخل‌ها را؛ مدیر ساخت برنامه و کارگاه را. هر جایگاه سازمانی، نمای متناسب با تصمیم‌های خودش را دارد.</p>
+    </header>
+
+    <div class="roles-split">
+      <div>
+        <div class="roles-grid">
+          <article class="card role-card is-active">
+            <div class="rc-top"><span class="ico"><span class="material-symbols-outlined">insights</span></span><span class="chip brand">فعال</span></div>
+            <h2>مدیر ارشد و سرمایه‌گذار</h2>
+            <p>پورتفوی پروژه‌ها: مرحله، پیشرفت واقعی در برابر برنامه، مدارک CDE و ریسک‌های هر پروژه — در یک نگاه.</p>
+          </article>
+          <article class="card role-card is-active">
+            <div class="rc-top"><span class="ico"><span class="material-symbols-outlined">design_services</span></span><span class="chip brand">فعال</span></div>
+            <h2>مدیر طراحی و CDE</h2>
+            <p>کارتابل تاییدات، تداخل‌های مدل، مایل‌استون‌های برنامه و آخرین مدارک ثبت‌شده در مخزن.</p>
+          </article>
+          <article class="card role-card is-active">
+            <div class="rc-top"><span class="ico"><span class="material-symbols-outlined">engineering</span></span><span class="chip brand">فعال</span></div>
+            <h2>مدیر ساخت و کارگاه</h2>
+            <p>برنامه مصوب و گانت فازها، پیشرفت پیمانکاران، صورت‌وضعیت‌ها و صورت‌جلسات کارگاه.</p>
+          </article>
+          <article class="card role-card is-next">
+            <div class="rc-top"><span class="ico is-muted"><span class="material-symbols-outlined">storefront</span></span><span class="chip">در نقشه راه</span></div>
+            <h2>فروش و بهره‌برداری</h2>
+            <p>گزارش‌های اختصاصی واحد و پایش چرخه بهره‌برداری و تحویل واحدها.</p>
+          </article>
+        </div>
+        <div class="role-foot"><span class="material-symbols-outlined">info</span>دو داشبورد در نسخه فعلی فعال است؛ دو داشبورد بعدی در نقشه راه محصول قرار دارند.</div>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / role-selection</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/role-selection.webp" alt="صفحه انتخاب محیط کاربری و نقش سازمانی در XONE"></div>
+        </div>
+        <div class="fchip"><span class="fc-ic"><span class="material-symbols-outlined">switch_account</span></span><span>انتخاب نقش سازمانی<small>هر نقش، محیط کاری خودش</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">tune</span></span><span>هر کس همان چیزی را می‌بیند که برای نقش او لازم است — <b>نه کمتر، نه بیشتر.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۶ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 07 — EXECUTIVE PORTFOLIO ============ -->
+<section class="slide" data-screen-label="07 پورتفوی پروژه‌ها">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>نمای مدیر ارشد<span class="k-en">PORTFOLIO · EXECUTIVE VIEW</span></div>
+      <h1 class="h1">کل سبد پروژه‌های هلدینگ، در <span class="hl">یک نگاه</span></h1>
+      <p class="lead">بدون درخواست گزارش از این و آن: مرحله هر پروژه، پیشرفت واقعی، مدارک و وضعیت CDE — و ورود به پیشخوان هر پروژه با یک کلیک.</p>
+    </header>
+
+    <div class="split">
+      <div class="notes">
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۱</span><span class="ico sm"><span class="material-symbols-outlined">domain</span></span></div>
+          <h2>هویت و وضعیت هر پروژه</h2>
+          <p>کد پروژه، کاربری، سال، تعداد طبقات و واحدها — یک کارت برای هر پروژه.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۲</span><span class="ico sm"><span class="material-symbols-outlined">trending_up</span></span></div>
+          <h2>پیشرفت واقعی در برابر برنامه</h2>
+          <p>عدد پیشرفت، انحراف از برنامه و نوار وضعیت در همان نگاه اول.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۳</span><span class="ico sm"><span class="material-symbols-outlined">folder_shared</span></span></div>
+          <h2>مدارک و وضعیت CDE</h2>
+          <p>حجم مدارک، سطح توسعه مدل و تعداد تداخل‌های فعال هر پروژه.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۴</span><span class="ico sm"><span class="material-symbols-outlined">login</span></span></div>
+          <h2>ورود به پیشخوان پروژه</h2>
+          <p>یک کلیک تا داشبورد مدیریتی همان پروژه؛ پروژه پرچم‌دار همیشه در دسترس است.</p>
+        </article>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / portfolio</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/portfolio.webp" alt="صفحه پورتفوی پروژه‌های هلدینگ باران در XONE"></div>
+        </div>
+        <div class="fchip b"><span class="fc-ic"><span class="material-symbols-outlined">workspace_premium</span></span><span>باران کیش · پروژه پرچم‌دار<small>محیط واقعی محصول — Baran Warm</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">savings</span></span><span>تصمیم درباره سرمایه، منابع و اولویت‌ها بر پایه <b>تصویر زنده سبد</b> — نه گزارش دیروز.</span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۷ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 08 — DESIGN MANAGER DASHBOARD ============ -->
+<section class="slide" data-screen-label="08 داشبورد مدیر طراحی">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>یک روز کاری با XONE<span class="k-en">DESIGN MANAGER DASHBOARD</span></div>
+      <h1 class="h1">«امروز چه چیزی <span class="hl">منتظر من است؟</span>»</h1>
+      <p class="lead">مدیر طراحی صبح را با همین سؤال شروع می‌کند: پنج شاخص کلیدی، کارتابل تاییدات با مهلت و مسئول، مایل‌استون‌های واقعی و آخرین اسناد — همه در یک صفحه.</p>
+    </header>
+
+    <div class="split">
+      <div class="notes">
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۱</span><span class="ico sm"><span class="material-symbols-outlined">speed</span></span></div>
+          <h2>پنج شاخص تصمیم‌ساز</h2>
+          <p>اقدام مدیر طراحی، برنامه زمان‌بندی، پیشرفت فازها، تعارضات و مهلت‌های SLA.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۲</span><span class="ico sm"><span class="material-symbols-outlined">fact_check</span></span></div>
+          <h2>کارتابل تاییدات</h2>
+          <p>هر سند با دیسیپلین، مهلت و وضعیت؛ تصمیم از همان ردیف گرفته می‌شود.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۳</span><span class="ico sm"><span class="material-symbols-outlined">flag</span></span></div>
+          <h2>مایل‌استون‌های واقعی</h2>
+          <p>۹ مایل‌استون پروژه باران کیش با تاریخ هدف و وضعیت؛ ۲ مایل‌استون تکمیل‌شده و پیشرفت کل ۳۰٪.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۴</span><span class="ico sm"><span class="material-symbols-outlined">cloud_sync</span></span></div>
+          <h2>آخرین اسناد CDE</h2>
+          <p>تازه‌ترین مدارک ثبت‌شده و میان‌بر ورود به مخزن اسناد پروژه.</p>
+        </article>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / baran-kish / dashboard</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/design-dashboard.webp" alt="داشبورد مدیر طراحی — پروژه باران کیش"></div>
+        </div>
+        <div class="fchip"><span class="fc-ic"><span class="material-symbols-outlined">flag</span></span><span>۲ از ۹ مایل‌استون تکمیل‌شده<small>پروژه باران کیش · Rev 0.1</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">center_focus_strong</span></span><span>تمرکز روی تصمیم — <b>نه جست‌وجو، نه پیگیری تلفنی.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۸ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 09 — CONSTRUCTION MANAGER DASHBOARD ============ -->
+<section class="slide" data-screen-label="09 داشبورد مدیر ساخت">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>یک روز کاری با XONE<span class="k-en">CONSTRUCTION MANAGER DASHBOARD</span></div>
+      <h1 class="h1">مدیر ساخت، «واقعیت» را در برابر <span class="hl">«برنامه مصوب»</span> می‌بیند</h1>
+      <p class="lead">برنامه زمان‌بندی مصوب، فازهای قرارداد، بسته‌های کاری و مایل‌استون‌ها — مستقیم از همان فایل MS Project، بدون بازتایپ.</p>
+    </header>
+
+    <div class="cons">
+      <div class="cons-side">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / baran-kish / site</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/construction-dashboard.webp" alt="داشبورد مدیر ساخت و هماهنگی کارگاه — پروژه باران کیش"></div>
+        </div>
+        <div class="cons-stats">
+          <div class="card stat"><b>۵۶۶</b><span>روز بازه برنامه</span></div>
+          <div class="card stat"><b>۴۹</b><span>فعالیت برنامه‌ریزی</span></div>
+          <div class="card stat"><b>۲ از ۹</b><span>مایل‌استون تکمیل‌شده</span></div>
+        </div>
+        <div class="cons-bullets">
+          <div class="cb"><span class="material-symbols-outlined">check_circle</span><span>فاز اول قرارداد — ۴۲۱ روز · وزن ۷۳.۸۸٪ · پیشرفت مصوب <b>۳۸٪</b></span></div>
+          <div class="cb"><span class="material-symbols-outlined">check_circle</span><span>فاز دوم قرارداد — ۱۴۵ روز · وزن ۲۶.۱۲٪ · پیشرفت مصوب <b>۶٪</b></span></div>
+          <div class="cb"><span class="material-symbols-outlined">sync</span><span>پیشرفت کل از فایل مصوب MPP: <b>۳۰٪</b> — بدون ورود دستی</span></div>
+        </div>
+      </div>
+
+      <div class="cons-main">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / baran-kish / schedule</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/construction-gantt.webp" alt="گانت فازهای قرارداد و بسته‌های کاری — ترسیم‌شده از تاریخ‌های واقعی برنامه مصوب"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">compare_arrows</span></span><span>هر نوار گانت، همان چیزی است که در فایل مصوب برنامه‌ریزی توافق شده — <b>زنده و قابل مقایسه با واقعیت کارگاه.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۰۹ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 10 — DOCUMENT CONTROL & HISTORY ============ -->
+<section class="slide" data-screen-label="10 کنترل اسناد و تغییرات">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>کنترل اسناد<span class="k-en">DOCUMENT CONTROL &amp; CHANGE HISTORY</span></div>
+      <h1 class="h1">هر سند، هر نسخه، هر تغییر — با <span class="hl">نام مسئول و تاریخ</span></h1>
+      <p class="lead">سند فقط بایگانی نمی‌شود؛ زندگی آن ثبت می‌شود: چه کسی ساخت، چه کسی ویرایش کرد، چه کسی تایید کرد و نسخه معتبر کدام است.</p>
+    </header>
+
+    <div class="split">
+      <div class="notes">
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۱</span><span class="ico sm"><span class="material-symbols-outlined">account_tree</span></span></div>
+          <h2>ساختار استاندارد پوشه‌ها</h2>
+          <p>PMO، مکاتبات، صورت‌جلسات، برنامه‌ریزی و مایل‌استون‌ها — بر پایه ISO 19650.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۲</span><span class="ico sm"><span class="material-symbols-outlined">draft</span></span></div>
+          <h2>هر مدرک با وضعیت و ویرایش</h2>
+          <p>نامه صادره یا وارده، صورت‌جلسه امضاشده، Rev و منبع (مشاور / کارفرما) در یک ردیف.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۳</span><span class="ico sm"><span class="material-symbols-outlined">history</span></span></div>
+          <h2>رد پای هر تغییر</h2>
+          <p>چه کسی ساخت، چه کسی ویرایش یا تایید کرد و در چه تاریخی — سابقه‌ای که قابل ارائه است.</p>
+        </article>
+        <article class="card note">
+          <div class="note-top"><span class="note-num">۰۴</span><span class="ico sm"><span class="material-symbols-outlined">preview</span></span></div>
+          <h2>پیش‌نمایش سند اصلی</h2>
+          <p>همان فایل امضاشده یا اسکن‌شده، درون سامانه و بدون نیاز به جست‌وجوی نسخه در ایمیل.</p>
+        </article>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / cde / pmo</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/cde-pmo.webp" alt="مخزن اسناد CDE — شاخه PMO پروژه باران کیش با ۱۵ مدرک واقعی"></div>
+        </div>
+        <div class="fchip"><span class="fc-ic"><span class="material-symbols-outlined">folder_shared</span></span><span>۱۵ مدرک واقعی PMO<small>باران کیش · مکاتبات، صورت‌جلسات، برنامه و مایل‌استون‌ها</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">manage_search</span></span><span>پاسخ به «کدام نسخه معتبر است؟» و «چه کسی تغییر داد؟» در چند ثانیه — <b>با سابقه قابل ارائه.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۰ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 11 — OFFICIAL LETTERS, DESIGN CORRESPONDENCE & MINUTES ============ -->
+<section class="slide" data-screen-label="11 نامه‌ها و صورت‌جلسات">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>مکاتبات و صورت‌جلسات<span class="k-en">CORRESPONDENCE &amp; MINUTES</span></div>
+      <h1 class="h1">نامه‌های رسمی و مکاتبات طراحی، از ثبت تا تصمیم — در <span class="hl">یک رشته</span></h1>
+      <p class="lead">نامه صادره، درخواست مشاور، پاسخ کارفرما و صورت‌جلسه امضاشده به هم گره می‌خورند؛ هیچ نامه‌ای در صندوق ایمیل کسی گم نمی‌شود.</p>
+    </header>
+
+    <div class="split">
+      <div>
+        <div class="thread">
+          <article class="card letter">
+            <div class="letter-top"><span class="lt-kind">نامه صادره</span><span class="lt-date">۱۴۰۵/۰۸/۲۵</span></div>
+            <h2>یادآوری ارسال گزارش ماهانه پروژه باران کیش ۱</h2>
+            <p>از <b>معماران معاصر جوان</b> (امضا: الهام رضوی) به استودیو پیدا · <span dir="ltr">Rev 00</span></p>
+          </article>
+          <article class="card letter is-in">
+            <div class="letter-top"><span class="lt-kind">نامه وارده</span><span class="lt-date">۱۴۰۵/۰۹/۱۸</span></div>
+            <h2>پیشنهاد طرح CNC جداره کارگاهی پروژه کیش ۱</h2>
+            <p>از <b>استودیو پیدا</b> (امضا: حسین کریمی) · مکاتبه وارده از مشاور · <span dir="ltr">Rev 00</span></p>
+          </article>
+          <article class="card letter is-mm">
+            <div class="letter-top"><span class="lt-kind">صورت‌جلسه امضاشده</span><span class="lt-date">۱۴۰۵/۰۷/۲۱</span></div>
+            <h2>صورت‌جلسه ۰۷۴۲۲ — هم‌افزایی هموندان پروژه باران کیش</h2>
+            <p>دفتر مدیریت پروژه باران (PMO) · ۲ صفحه · وضعیت: صورت‌جلسه امضاشده</p>
+          </article>
+        </div>
+        <div class="thread-foot"><span class="material-symbols-outlined">inventory_2</span>۹ مدرک در شاخه مکاتبات و ۳ صورت‌جلسه امضاشده واقعی در شاخه PMO باران کیش ثبت شده است.</div>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / cde / pmo / minutes</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/cde-minute-modal.webp" alt="پرونده فنی و شناسنامه مدرک — صورت‌جلسه امضاشده ۰۷۴۲۲ با پیش‌نمایش سند اصلی"></div>
+        </div>
+        <div class="fchip b"><span class="fc-ic"><span class="material-symbols-outlined">draw</span></span><span>سند اصلی: صورت‌جلسه امضاشده ۰۷۴۲۲<small>۲ صفحه · اسکن اصل · بدون خروج از سامانه</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">alternate_email</span></span><span>برای هر نامه و صورت‌جلسه روشن است: از طرف کی، به کی، چه زمانی، با چه وضعیتی و <b>کدام نسخه.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۱ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 12 — BIM COORDINATION & EXTERNAL PARTNERS ============ -->
+<section class="slide" data-screen-label="12 هماهنگی BIM و شرکا">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>هماهنگی ذی‌نفعان<span class="k-en">BIM COORDINATION · ONE SHARED RECORD</span></div>
+      <h1 class="h1">جایی که مشاوران و پیمانکاران به <span class="hl">یک واقعیت مشترک</span> نگاه می‌کنند</h1>
+      <p class="lead">هر رشته فایل‌هایش را در همان محیط ثبت می‌کند؛ تداخل‌ها پیش از رسیدن به کارگاه — با تصویر، محل دقیق و مسئول رفع — دیده و پیگیری می‌شوند.</p>
+    </header>
+
+    <div class="bim-split">
+      <div>
+        <div class="bim-intro">
+          <div class="cb"><span class="material-symbols-outlined">view_in_ar</span><span>تصویر مرجع، عناصر درگیر، شرح تداخل و محل دقیق — در یک نمای سه‌بعدی مشترک برای همه رشته‌ها.</span></div>
+          <div class="cb"><span class="material-symbols-outlined">flag</span><span>مسئول رفع و وضعیت هر تداخل مشخص است؛ تصمیم‌ها به‌جای بحث در جلسه، در سامانه ثبت می‌شوند.</span></div>
+        </div>
+        <div class="clashes">
+          <article class="card clash">
+            <div class="clash-top"><span class="clash-code">CL-002</span><span class="chip danger">بحرانی، قابل حل</span></div>
+            <h2>کانال هوا × لوله آب سرد</h2>
+            <p>نبود فضای آزاد میان کانال هوا و لوله آب سرد در تاسیسات</p>
+            <small><span class="material-symbols-outlined">location_on</span>سقف راهرو البی طبقه همکف</small>
+          </article>
+          <article class="card clash">
+            <div class="clash-top"><span class="clash-code">CL-003</span><span class="chip danger">بحرانی، قابل حل</span></div>
+            <h2>نگهدارنده سینی کابل × داکت</h2>
+            <p>تداخل در فاصله‌گذاری و جانمایی تجهیزات نگهدارنده</p>
+            <small><span class="material-symbols-outlined">location_on</span>سقف راهرو البی طبقه همکف</small>
+          </article>
+          <article class="card clash">
+            <div class="clash-top"><span class="clash-code">CL-004</span><span class="chip danger">بحرانی، قابل حل</span></div>
+            <h2>پلنیوم باکس سقف کاذب × دریچه خطی هوا</h2>
+            <p>اختلاف ارتفاع یا تراز نصب پلنیوم باکس نسبت به سقف کاذب</p>
+            <small><span class="material-symbols-outlined">location_on</span>سقف راهرو البی طبقه همکف</small>
+          </article>
+          <article class="card clash">
+            <div class="clash-top"><span class="clash-code">CL-014</span><span class="chip danger">بحرانی، قابل حل</span></div>
+            <h2>کانال HVAC × سقف کاذب</h2>
+            <p>ورود کانال HVAC به فضای پلنیوم و ۱۵۰ میلی‌متر تجاوز از عمق سقف کاذب</p>
+            <small><span class="material-symbols-outlined">location_on</span>سقف البی طبقه همکف</small>
+          </article>
+        </div>
+        <div class="bim-note"><span class="material-symbols-outlined">info</span><span>چهار تداخل مصوب واقعی پروژه باران کیش (سقف راهرو البی طبقه همکف) — نمایشگر مرجع سه‌بعدی محصول.</span></div>
+      </div>
+
+      <div>
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / baran-kish / bim</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/bim-clash.webp" alt="ناظر سه‌بعدی و عارضه‌یابی تعاملی BIM — نمایش تداخل CL-002"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">handshake</span></span><span>اختلاف نظر جای خود را به <b>سابقه مشترک و قابل استناد</b> می‌دهد — پیش از آنکه در کارگاه هزینه‌ساز شود.</span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۲ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 13 — APPROVALS, DEADLINES & FINANCIAL ASSURANCE ============ -->
+<section class="slide" data-screen-label="13 تاییدات و اطمینان مالی">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>تاییدات و کنترل مالی<span class="k-en">APPROVALS, DEADLINES &amp; FINANCIAL ASSURANCE</span></div>
+      <h1 class="h1">چه کسی باید تصمیم بگیرد، تا چه زمانی — و <span class="hl">پرداخت بر چه مبنایی</span></h1>
+      <p class="lead">کارتابل تاییدات نشان می‌دهد هر سند در کدام مرحله است و منتظر تصمیم چه کسی است؛ صورت‌وضعیت‌ها هم پیش از پرداخت با پیشرفت واقعی مدل تطبیق داده می‌شوند.</p>
+    </header>
+
+    <div class="assure">
+      <div class="assure-steps">
+        <article class="card astep">
+          <span class="ico is-bronze"><span class="material-symbols-outlined">pending_actions</span></span>
+          <div>
+            <h2>چه کسی باید تصمیم بگیرد؟</h2>
+            <p>هر سند با دیسیپلین، فرستنده، مهلت اقدام و وضعیت؛ موارد فوری جدا مشخص‌اند.</p>
+          </div>
+        </article>
+        <article class="card astep">
+          <span class="ico"><span class="material-symbols-outlined">rule</span></span>
+          <div>
+            <h2>تایید، رد یا اصلاح</h2>
+            <p>تصمیم با ذکر علت ثبت می‌شود و نسخه اصلاحی به همان چرخه بازمی‌گردد.</p>
+          </div>
+        </article>
+        <article class="card astep">
+          <span class="ico is-ok"><span class="material-symbols-outlined">request_quote</span></span>
+          <div>
+            <h2>پرداخت در برابر پیشرفت قابل اثبات</h2>
+            <p>صورت‌وضعیت پیش از پرداخت با پیشرفت واقعی مدل تطبیق داده می‌شود.</p>
+          </div>
+        </article>
+        <div class="flowline">
+          <span>ارسال</span><span class="material-symbols-outlined fl-arrow">arrow_back</span>
+          <span>بررسی</span><span class="material-symbols-outlined fl-arrow">arrow_back</span>
+          <span>تصمیم</span><span class="material-symbols-outlined fl-arrow">arrow_back</span>
+          <span>انتشار رسمی</span>
+        </div>
+      </div>
+
+      <div class="frame-rel">
+        <div class="browser">
+          <div class="browser-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url"><span class="material-symbols-outlined">lock</span>xone.baran.ir / approvals</span><span class="b-spacer"></span></div>
+          <div class="browser-body"><img src="assets/ui/approvals-body.webp" alt="کارتابل تاییدات و انتشار اسناد CDE در XONE"></div>
+        </div>
+        <div class="fchip b"><span class="fc-ic"><span class="material-symbols-outlined">task_alt</span></span><span>کارتابل تاییدات — صفحه واقعی محصول<small>شاخص‌ها، فیلترها و گردش تصمیم در یک نما</small></span></div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">verified</span></span><span>از «پیگیری تلفنی» به <b>گردش کار شفاف</b>؛ هر پرداخت در برابر پیشرفت قابل اثبات.</span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۳ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 14 — R&D PHASE: FINALIZING KPIs TOGETHER ============ -->
+<section class="slide" data-screen-label="14 فاز تحقیق و توسعه">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>فاز تحقیق و توسعه<span class="k-en">R&amp;D PHASE · KPI CO-DESIGN</span></div>
+      <h1 class="h1">شاخص‌های درست را با هم پیدا و <span class="hl">نها‌یی</span> می‌کنیم</h1>
+      <p class="lead">هیچ شاخصی از پیش تحمیل نمی‌شود. در فاز تحقیق و توسعه با هر واحد سازمانی می‌نشینیم، شاخص‌های نامزد را با داده واقعی می‌سنجیم و نسخه نها‌یی را با امضای شما تثبیت می‌کنیم.</p>
+    </header>
+
+    <div class="body">
+      <div class="rd-track">
+        <div class="rd-step">
+          <span class="rd-dot">۱</span>
+          <div class="card rd-card">
+            <h2>گفت‌وگو با ذی‌نفعان</h2>
+            <p>جلسات کوتاه با هیئت‌مدیره، طراحی، ساخت، مالی و قراردادها برای فهم تصمیم‌های واقعی هر نقش.</p>
+          </div>
+        </div>
+        <div class="rd-step">
+          <span class="rd-dot">۲</span>
+          <div class="card rd-card">
+            <h2>غربال شاخص‌های نامزد</h2>
+            <p>هر شاخص با چهار معیار سنجیده می‌شود: تصمیم‌ساز است؟ از فایل واقعی درمی‌آید؟ مسئول دارد؟ به‌موقع به‌روز می‌شود؟</p>
+          </div>
+        </div>
+        <div class="rd-step">
+          <span class="rd-dot">۳</span>
+          <div class="card rd-card">
+            <h2>آزمون روی داده واقعی</h2>
+            <p>محاسبه نمونه روی پروژه پرچم‌دار باران کیش با همان فایل‌های واقعی برنامه، مدارک و مدل.</p>
+            <span class="rd-tag">پروژه باران کیش</span>
+          </div>
+        </div>
+        <div class="rd-step">
+          <span class="rd-dot">۴</span>
+          <div class="card rd-card">
+            <h2>کالیبراسیون</h2>
+            <p>تعیین آستانه‌های سبز، زرد و قرمز، سطح نمایش برای هر نقش و دوره به‌روزرسانی هر شاخص.</p>
+          </div>
+        </div>
+        <div class="rd-step">
+          <span class="rd-dot">۵</span>
+          <div class="card rd-card">
+            <h2>تصویب و پایش</h2>
+            <p>منشور شاخص‌ها با امضای شما نها‌یی می‌شود؛ بازبینی دوره‌ای برای اصلاح، افزودن یا حذف شاخص‌ها.</p>
+            <span class="rd-tag">تصویب ذی‌نفعان</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rd-bottom">
+        <div class="card rd-box">
+          <h3><span class="material-symbols-outlined">inventory</span>خروجی‌های فاز</h3>
+          <ul>
+            <li><span class="material-symbols-outlined">check_circle</span>کاتالوگ KPI برای هر نقش: تعریف، فرمول، منبع داده، مسئول و آستانه</li>
+            <li><span class="material-symbols-outlined">check_circle</span>نمونه داشبورد تأییدشده روی داده واقعی پروژه پایلوت</li>
+            <li><span class="material-symbols-outlined">check_circle</span>سازوکار بازبینی دوره‌ای برای اصلاح، جایگزینی یا افزودن شاخص‌ها</li>
+          </ul>
+        </div>
+        <div class="card rd-box">
+          <h3><span class="material-symbols-outlined">group_add</span>همراهی شما در این فاز</h3>
+          <div class="rd-chips">
+            <span class="chip brand">یک نماینده از هر واحد</span>
+            <span class="chip brand">دسترسی به نمونه فایل‌های واقعی</span>
+            <span class="chip brand">۳ تا ۴ کارگاه کوتاه</span>
+            <span class="chip brand">معرفی پروژه پایلوت</span>
+          </div>
+          <p style="margin:4px 0 0; font-size:15.5px; line-height:1.65; color:var(--t2);">مدت پیشنهادی فاز: ۴ تا ۶ هفته — موازی با تیم‌های شما و با کمترین بار زمانی.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">published_with_changes</span></span><span>شاخص‌ها مالِ سازمان شماست؛ XONE تضمین می‌کند از داده واقعی و به‌موقع ساخته شوند — <b>و هر وقت لازم شد، با هم اصلاح شوند.</b></span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۴ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 15 — ROADMAP & PILOT ============ -->
+<section class="slide" data-screen-label="15 نقشه راه و پایلوت">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>نقشه راه<span class="k-en">ROADMAP &amp; PILOT PLAN</span></div>
+      <h1 class="h1">از یک پروژه پرچم‌دار شروع می‌کنیم؛ سپس <span class="hl">کل سبد</span></h1>
+      <p class="lead">شروع کوچک و قابل اثبات: اول شاخص‌ها را با هم نها‌یی می‌کنیم، بعد روی یک پروژه واقعی آزمایش می‌کنیم و سپس پروژه به پروژه و نقش به نقش گسترش می‌دهیم.</p>
+    </header>
+
+    <div class="body">
+      <div class="phases">
+        <article class="card phase is-now">
+          <div class="phase-top"><span class="phase-id">۰۱</span><span class="chip">۴ تا ۶ هفته · گام پیشنهادی</span></div>
+          <h2>تحقیق و توسعه و تثبیت شاخص‌ها</h2>
+          <p>تعریف شاخص‌های نها‌یی هر نقش با مشارکت واحدها و آزمون روی داده واقعی.</p>
+          <ul class="ph-list">
+            <li><span class="material-symbols-outlined">check</span>کاتالوگ KPI هر نقش</li>
+            <li><span class="material-symbols-outlined">check</span>آستانه‌ها و دوره به‌روزرسانی</li>
+            <li><span class="material-symbols-outlined">check</span>تأییدیه ذی‌نفعان</li>
+          </ul>
+        </article>
+        <article class="card phase">
+          <div class="phase-top"><span class="phase-id">۰۲</span><span class="chip bronze">۶ تا ۸ هفته</span></div>
+          <h2>پایلوت روی پروژه پرچم‌دار</h2>
+          <p>اجرای کامل روی باران کیش با همان فایل‌ها و داده‌های واقعی پروژه.</p>
+          <ul class="ph-list">
+            <li><span class="material-symbols-outlined">check</span>برنامه مصوب و ۹ مایل‌استون</li>
+            <li><span class="material-symbols-outlined">check</span>۱۵ مدرک PMO با پیش‌نمایش اصل</li>
+            <li><span class="material-symbols-outlined">check</span>۴ تداخل مصوب BIM</li>
+          </ul>
+        </article>
+        <article class="card phase">
+          <div class="phase-top"><span class="phase-id">۰۳</span><span class="chip">پروژه به پروژه</span></div>
+          <h2>استقرار در کل سبد</h2>
+          <p>ورود بقیه پروژه‌های هلدینگ و نقش‌ها، همراه با آموزش مدیران و تیم‌ها.</p>
+          <ul class="ph-list">
+            <li><span class="material-symbols-outlined">check</span>فعال‌سازی نقش‌های جدید</li>
+            <li><span class="material-symbols-outlined">check</span>آموزش و راهنمای هر نقش</li>
+            <li><span class="material-symbols-outlined">check</span>مهاجرت ساختاریافته مدارک</li>
+          </ul>
+        </article>
+        <article class="card phase">
+          <div class="phase-top"><span class="phase-id">۰۴</span><span class="chip">همیشگی</span></div>
+          <h2>بهبود مستمر</h2>
+          <p>بازبینی دوره‌ای شاخص‌ها و گسترش قابلیت‌ها با مشورت و تصویب شما.</p>
+          <ul class="ph-list">
+            <li><span class="material-symbols-outlined">check</span>بازبینی فصلی شاخص‌ها</li>
+            <li><span class="material-symbols-outlined">check</span>نقش‌های فروش و بهره‌برداری</li>
+            <li><span class="material-symbols-outlined">check</span>دستیارهای هوشمند در گام بعد</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="take"><span class="take-ic"><span class="material-symbols-outlined">rocket_launch</span></span><span>پیشنهاد ما: شروع با <b>فاز تحقیق و توسعه</b> و پایلوت روی باران کیش — گام‌به‌گام و با بازبینی خودتان.</span></div>
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۵ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 16 — CLOSING / THANK YOU (DARK) ============ -->
+<section class="slide s-dark s16" data-screen-label="16 جمع‌بندی و پرسش و پاسخ">
+  <div class="dots-bg dots-dark" aria-hidden="true"></div>
+  <div class="s">
+    <header class="head">
+      <div class="kicker"><span class="k-dot"></span>جمع‌بندی و پرسش و پاسخ<span class="k-en">CLOSING · THANK YOU</span></div>
+      <h1 class="h1">یک منبع واحد حقیقت — <span class="hl">برای همه پروژه‌ها، همه نقش‌ها، همه شرکا</span></h1>
+      <p class="lead">XONE سند، عدد و تصمیم را از پراکندگی بیرون می‌آورد و در یک محیط مشترک، قابل دیدن، پیگیری و اتکا می‌کند؛ تجربهٔ سال‌ها ساخت‌وساز باران را به داده‌ای تبدیل می‌کند که هر روز برای شما کار می‌کند.</p>
+    </header>
+
+    <div class="body">
+      <div class="close-vals">
+        <article class="cv-card">
+          <span class="ico"><span class="material-symbols-outlined">visibility</span></span>
+          <h2>وضوح</h2>
+          <p>هر پروژه، هر مدرک و هر شاخص در یک نگاه؛ عددی که می‌بینید، سند پشتش پیدا است.</p>
+        </article>
+        <article class="cv-card">
+          <span class="ico"><span class="material-symbols-outlined">verified_user</span></span>
+          <h2>کنترل</h2>
+          <p>هر نسخه، هر تغییر و هر تصمیم با نام مسئول و تاریخ؛ سابقه‌ای که قابل ارائه است.</p>
+        </article>
+        <article class="cv-card">
+          <span class="ico"><span class="material-symbols-outlined">handshake</span></span>
+          <h2>همراهی</h2>
+          <p>مدیران، مشاوران و پیمانکاران حول یک واقعیت مشترک؛ اختلاف روایت‌ها جای خود را به تصمیم مشترک می‌دهد.</p>
+        </article>
+        <article class="cv-card">
+          <span class="ico"><span class="material-symbols-outlined">shield_lock</span></span>
+          <h2>آرامش خاطر</h2>
+          <p>داده‌های حساس روی سرورهای داخلی هلدینگ می‌مانند؛ بدون وابستگی به سرویس‌های بیرونی.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="thanks">
+      <div class="thanks-main">
+        <span class="thanks-ic"><span class="material-symbols-outlined">waving_hand</span></span>
+        <div>
+          <b>از همراهی و وقتی که گذاشتید سپاسگزاریم</b>
+          <span class="d">این پایان ارائه است؛ آغاز گفت‌وگو. هر پرسشی دارید، خوشحال می‌شویم بشنویم.</span>
+        </div>
+      </div>
+      <div class="thanks-chips">
+        <span class="chip"><span class="material-symbols-outlined">question_answer</span>پرسش و پاسخ</span>
+        <span class="chip"><span class="material-symbols-outlined">slideshow</span>نمایش زندهٔ محصول</span>
+        <span class="chip"><span class="material-symbols-outlined">forum</span>گفت‌وگوی بیشتر</span>
+      </div>
+    </div>
+
+    <footer class="ft">
+      <div class="ft-brand"><span class="ft-logo"><span class="material-symbols-outlined">corporate_fare</span></span><span><b>XONE</b> · پلتفرم یکپارچه داده و اسناد ساخت باران</span></div>
+      <div class="ft-right"><span>ارائه به هیئت‌مدیره و شرکای پروژه</span><span class="ft-pg">۱۶ / ۱۶</span></div>
+    </footer>
+  </div>
+</section>
+
+    </div>
+  </div>
+
+  <!-- Framework chrome — DO NOT EDIT below this line. -->
+  <nav class="deck-counter" role="navigation" aria-label="Deck navigation">
+    <button type="button" id="deck-prev" aria-label="Previous slide">‹</button>
+    <span class="deck-count"><span id="deck-cur">01</span> <span class="total">/ <span id="deck-total">01</span></span></span>
+    <button type="button" id="deck-next" aria-label="Next slide">›</button>
+  </nav>
+  <div class="deck-hint">← / → · space · R reset</div>
+
+  <script>
+
+    (function () {
+      var stage = document.getElementById('deck-stage');
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var prev = document.getElementById('deck-prev');
+      var next = document.getElementById('deck-next');
+      var cur = document.getElementById('deck-cur');
+      var total = document.getElementById('deck-total');
+      var STORE = 'deck:idx:' + (location.pathname || '/');
+      var idx = 0;
+
+      // ---- scale-to-fit ---------------------------------------------------
+      // The stage is 1920×1080 and sits at .deck-shell's (0, 0) in normal
+      // block flow — the shell is intentionally NOT a grid/flex container,
+      // so the stage's natural top-left is (0, 0). We scale via transform
+      // with transform-origin:top-left, then translate by the remainder to
+      // center the scaled box in the viewport. This survives nested
+      // transforms (e.g. when the OD viewer wraps the iframe in its own
+      // scale wrapper at zoom != 100%).
+      function fit() {
+        var sw = window.innerWidth;
+        var sh = window.innerHeight;
+        var pad = 32;
+        var s = Math.min((sw - pad) / 1920, (sh - pad) / 1080);
+        if (!isFinite(s) || s <= 0) s = 1;
+        var tx = (sw - 1920 * s) / 2;
+        var ty = (sh - 1080 * s) / 2;
+        stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+      }
+
+      // ---- navigation -----------------------------------------------------
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function paint() {
+        slides.forEach(function (el, i) { el.classList.toggle('active', i === idx); });
+        if (cur) cur.textContent = pad2(idx + 1);
+        if (total) total.textContent = pad2(slides.length);
+        if (prev) prev.toggleAttribute('disabled', idx <= 0);
+        if (next) next.toggleAttribute('disabled', idx >= slides.length - 1);
+        postDeckState();
+      }
+      function go(i) {
+        idx = Math.max(0, Math.min(slides.length - 1, i));
+        paint();
+        try { localStorage.setItem(STORE, String(idx)); } catch (_) {}
+      }
+      var OD_DECK_PROTOCOL_VERSION = 1;
+      function postDeckState() {
+        try {
+          window.parent.postMessage({
+            type: 'od:slide-state',
+            protocolVersion: OD_DECK_PROTOCOL_VERSION,
+            active: idx,
+            count: slides.length
+          }, '*');
+        } catch (_) {}
+      }
+      function announceDeckProtocol() {
+        try {
+          window.parent.postMessage({
+            type: 'od:deck-ready',
+            protocolVersion: OD_DECK_PROTOCOL_VERSION,
+            capabilities: ["absolute-navigation","state-events"]
+          }, '*');
+        } catch (_) {}
+      }
+      window.addEventListener('message', function (event) {
+        var data = event && event.data;
+        if (!data || data.type !== 'od:slide') return;
+        if (data.protocolVersion != null && data.protocolVersion !== OD_DECK_PROTOCOL_VERSION) return;
+        var target = idx;
+        if (data.action === 'go') {
+          if (typeof data.index !== 'number' || !isFinite(data.index)) return;
+          target = Math.floor(data.index);
+        } else if (data.action === 'next') target = idx + 1;
+        else if (data.action === 'prev') target = idx - 1;
+        else if (data.action === 'first') target = 0;
+        else if (data.action === 'last') target = slides.length - 1;
+        else return;
+        go(target);
+      });
+      function onKey(e) {
+        if (e.__odDeckKeyHandled) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.__odDeckKeyHandled = true; e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.__odDeckKeyHandled = true; e.preventDefault(); go(idx - 1); }
+        else if (e.key === 'Home' || String(e.key).toLowerCase() === 'r') { e.__odDeckKeyHandled = true; e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.__odDeckKeyHandled = true; e.preventDefault(); go(slides.length - 1); }
+      }
+      // Capture phase + listen on both targets — inside the OD iframe,
+      // focus may be on window OR document; a single non-capture listener
+      // silently misses presses.
+      window.addEventListener('keydown', onKey, true);
+      document.addEventListener('keydown', onKey, true);
+      if (prev) prev.addEventListener('click', function () { go(idx - 1); });
+      if (next) next.addEventListener('click', function () { go(idx + 1); });
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        var t = e.target;
+        while (t && t !== document.body && t !== document.documentElement) {
+          var tag = String(t.tagName || '').toUpperCase();
+          if (
+            tag === 'A' ||
+            tag === 'BUTTON' ||
+            tag === 'INPUT' ||
+            tag === 'TEXTAREA' ||
+            tag === 'SELECT' ||
+            t.isContentEditable ||
+            t.getAttribute('role') === 'button' ||
+            t.getAttribute('role') === 'link'
+          ) return;
+          t = t.parentElement;
+        }
+        focusDeck();
+        if (e.clientX < window.innerWidth / 2) go(idx - 1);
+        else go(idx + 1);
+      }, true);
+
+      // Auto-focus body so arrow keys work without an initial click.
+      document.body.setAttribute('tabindex', '-1');
+      document.body.style.outline = 'none';
+      function focusDeck() { try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {} }
+      document.addEventListener('mousedown', focusDeck);
+      window.addEventListener('load', focusDeck);
+
+      // Restore last position.
+      try {
+        var saved = parseInt(localStorage.getItem(STORE) || '0', 10);
+        if (!isNaN(saved) && saved >= 0 && saved < slides.length) idx = saved;
+      } catch (_) {}
+
+      window.addEventListener('resize', fit);
+      announceDeckProtocol();
+      fit();
+      paint();
+      focusDeck();
+    })();
+  
+  </script>
+  <script>
+[]
+  </script>
+</body>
+</html>
